@@ -15,6 +15,24 @@ NULL
   if (is.null(x)) y else x
 }
 
+#' Coerce an API field to a length-one value
+#'
+#' IBKR sometimes returns optional fields as `null`, an empty array, or an
+#' empty object. All of those parse to zero-length values in R, which break
+#' `data.frame()` construction ("arguments imply differing number of rows").
+#' This returns `default` for any zero-length value and the first element
+#' otherwise.
+#'
+#' @param x Value from a parsed JSON response
+#' @param default Value to use when `x` is `NULL` or zero-length
+#' @return A length-one value
+#' @noRd
+scalar_or_na <- function(x, default = NA) {
+  if (is.null(x) || length(x) == 0) return(default)
+  x <- unlist(x, use.names = FALSE)
+  if (length(x) == 0) default else x[[1]]
+}
+
 IBKR_BASE_URL <- "https://localhost:5000/v1/api"
 
 #' Make a GET request to the IBKR Client Portal API

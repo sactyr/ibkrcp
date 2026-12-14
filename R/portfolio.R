@@ -8,10 +8,10 @@ ibkr_portfolio_accounts <- function() {
 
   do.call(rbind, lapply(resp, function(a) {
     data.frame(
-      account_id = a$accountId,
-      type       = a$type,
-      currency   = a$currency,
-      alias      = if (!is.null(a$alias)) a$alias else NA_character_,
+      account_id = scalar_or_na(a$accountId, NA_character_),
+      type       = scalar_or_na(a$type,      NA_character_),
+      currency   = scalar_or_na(a$currency,  NA_character_),
+      alias      = scalar_or_na(a$accountAlias %||% a$alias, NA_character_),
       stringsAsFactors = FALSE
     )
   }))
