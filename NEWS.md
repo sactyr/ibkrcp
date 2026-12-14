@@ -1,3 +1,11 @@
+# ibkrcp 0.1.3
+
+* `ibkr_portfolio_accounts()`: fields that IBKR returns as `null`, an empty
+  array or an empty object no longer error with "arguments imply differing
+  number of rows". They now come back as `NA`.
+* `ibkr_portfolio_accounts()`: `alias` now reads IBKR's `accountAlias` field
+  (falling back to `alias`), so it is no longer always `NA`.
+
 # ibkrcp 0.1.2
 
 * `ibkr_portfolio_positions()`: confirmed field name mappings against the

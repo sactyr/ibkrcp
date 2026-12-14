@@ -20,6 +20,20 @@ with_mock_api({
   })
 })
 
+# ibkr_portfolio_accounts() sparse fields ------------------------------------
+
+with_mock_dir("sparse_accounts", {
+  test_that("ibkr_portfolio_accounts() tolerates null and empty fields", {
+    result <- ibkr_portfolio_accounts()
+    expect_s3_class(result, "data.frame")
+    expect_equal(nrow(result), 1)
+    expect_equal(result$account_id, "DU1234567")
+    expect_true(is.na(result$type))
+    expect_true(is.na(result$currency))
+    expect_true(is.na(result$alias))
+  })
+})
+
 # ibkr_portfolio_summary() ----------------------------------------------------
 
 with_mock_api({
